@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vesicle-colocalization-quantifier"
+version = "1.0.0"
+description = "Interactive two-channel vesicle co-localization quantification for microscopy images."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Daniel G. Isom", email = "disom@miami.edu" }]
+keywords = ["microscopy", "colocalization", "vesicles", "image analysis", "opencv"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = ["numpy", "opencv-python"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+vesicle-coloc = "vesicle_coloc.gui:main"
+
+[project.gui-scripts]
+vesicle-coloc-gui = "vesicle_coloc.gui:main"
+
+[project.urls]
+Homepage = "https://github.com/isomlab/vesicle_colocalization_quantifier"
+Repository = "https://github.com/isomlab/vesicle_colocalization_quantifier"
+Issues = "https://github.com/isomlab/vesicle_colocalization_quantifier/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
