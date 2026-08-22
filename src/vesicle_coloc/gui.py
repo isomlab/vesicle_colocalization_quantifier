@@ -10,12 +10,13 @@ import numpy as np
 import csv
 import sys
 from typing import List, Tuple, Optional  # keep if you plan to use type hints
+from . import __version__
 
 
 class ImagePixelOverlapApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Vesicle Co-localization")
+        self.title(f"Vesicle Co-localization v{__version__}")
         # Resize window so all fields fit comfortably
         self.geometry("900x700")
         self.minsize(900, 700)
